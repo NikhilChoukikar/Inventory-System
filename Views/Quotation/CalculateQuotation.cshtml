@@ -1,0 +1,136 @@
+﻿@model Spacewood_Project.Models.ViewModel.QuotationViewModel
+
+@{
+    ViewBag.Title = "CalculateQuotation";
+}
+
+<h2>Quotation</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Issue ID</th>
+            <th>Item Name</th>
+            <th>Quantity</th>
+            <th>Rate</th>
+            <th>Amount</th>
+            <th>Discounted Amount</th>
+            <th>GST</th>
+            <th>Total Product Amount</th>
+            <th>Installation Service Charges</th>
+            <th>Amount of Installation</th>
+            <th>TaxRate of Installation</th>
+            <th>Tax Amount of Installation</th>
+            <th>Total Amount of Installation</th>
+            <th>Design Service Charges</th>
+            <th>Amount of Design</th>
+            <th>TaxRate of Design</th>
+            <th>Tax Amount of Design</th>
+            <th>Total Design</th>
+            <th>Grand Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var group in Model.Quotations.GroupBy(q => q.ItemId))
+        {
+            @*<tr>
+                <td colspan="11"><strong>Issue ID: @group.Key</strong></td>
+            </tr>*@
+
+            foreach (var quotation in group)
+            {
+        <tr>
+            <td>@quotation.ItemId</td>
+            <td>@quotation.ItemName</td>
+            <td>@quotation.Quantity</td>
+            <td>@quotation.Rate</td>
+            <td>@quotation.Amount</td>
+            <td>@quotation.DiscountedAmount</td>
+            <td>@quotation.Tax</td>
+            <td>@quotation.TotalProduct</td>
+            <td>@quotation.InstallationServiceCharges</td>
+            <td>@quotation.AmountInstallation</td>
+            <td>@quotation.TaxRateInstallation</td>
+            <td>@quotation.TaxInstallation</td>
+            <td>@quotation.TotalInstallation</td>
+            <td>@quotation.DesignServiceCharges</td>
+            <td>@quotation.AmountDesign</td>
+            <td>@quotation.TaxRateDesign</td>
+            <td>@quotation.TaxDesign</td>
+            <td>@quotation.TotalDesign</td>
+            <td><strong>@quotation.Total</strong></td>
+        </tr>
+            }
+        }
+    </tbody>
+</table>
+
+<div>
+    <h3>Summary</h3>
+    <p>Grand Total for All Products: <strong>@Model.GrandTotal</strong></p>
+    @*<p>Total Tax for All Quotations: <strong>@Model.TotalTax</strong></p>*@
+    @*<p>Total Discounted Amount: <strong>@Model.TotalDiscount</strong></p>*@
+</div>
+
+<style>
+    h2, h3 {
+        color: #007bff;
+        font-weight: bold;
+    }
+
+    .table {
+        width: 100%;
+        margin-top: 20px;
+        border-collapse: collapse;
+    }
+
+    .table-bordered {
+        border: 2px solid #dee2e6;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .table thead th {
+        background-color: #343a40;
+        color: white;
+        padding: 12px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .table tbody td {
+        padding: 10px;
+        text-align: center;
+        color: #333;
+    }
+
+        .table tbody td[colspan="11"] {
+            background-color: #f8f9fa;
+            color: #007bff;
+            font-weight: bold;
+            text-align: left;
+            padding: 10px;
+        }
+
+        .table tbody td strong {
+            color: #343a40;
+        }
+
+    .summary-section {
+        margin-top: 20px;
+        padding: 15px;
+        border: 2px solid #dee2e6;
+        border-radius: 8px;
+        background-color: #f8f9fa;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+        .summary-section p {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .summary-section strong {
+            color: #007bff;
+            font-weight: bold;
+        }
+</style>

@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="masterModelStoreContainer" CdmEntityContainer="masterEntities">
+    <EntitySetMapping Name="Issues">
+      <EntityTypeMapping TypeName="masterModel.Issue">
+        <MappingFragment StoreEntitySet="Issue">
+          <ScalarProperty Name="IssueId" ColumnName="IssueId" />
+          <ScalarProperty Name="ItemId" ColumnName="ItemId" />
+          <ScalarProperty Name="ItemCode" ColumnName="ItemCode" />
+          <ScalarProperty Name="ItemName" ColumnName="ItemName" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="Rate" ColumnName="Rate" />
+          <ScalarProperty Name="DiscountPercentage" ColumnName="DiscountPercentage" />
+          <ScalarProperty Name="IsInstallationapplied" ColumnName="IsInstallationapplied" />
+          <ScalarProperty Name="InstallationChargePercentage" ColumnName="InstallationChargePercentage" />
+          <ScalarProperty Name="IsDesignApplied" ColumnName="IsDesignApplied" />
+          <ScalarProperty Name="DesignChargePercentage" ColumnName="DesignChargePercentage" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Items">
+      <EntityTypeMapping TypeName="masterModel.Item">
+        <MappingFragment StoreEntitySet="Item">
+          <ScalarProperty Name="ItemId" ColumnName="ItemId" />
+          <ScalarProperty Name="ItemCode" ColumnName="ItemCode" />
+          <ScalarProperty Name="ItemName" ColumnName="ItemName" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="Rate" ColumnName="Rate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Quotations">
+      <EntityTypeMapping TypeName="masterModel.Quotation">
+        <MappingFragment StoreEntitySet="Quotation">
+          <ScalarProperty Name="QuotationId" ColumnName="QuotationId" />
+          <ScalarProperty Name="ItemId" ColumnName="ItemId" />
+          <ScalarProperty Name="ItemCode" ColumnName="ItemCode" />
+          <ScalarProperty Name="ItemName" ColumnName="ItemName" />
+          <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+          <ScalarProperty Name="Rate" ColumnName="Rate" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="TaxRate" ColumnName="TaxRate" />
+          <ScalarProperty Name="Tax" ColumnName="Tax" />
+          <ScalarProperty Name="TotalProduct" ColumnName="TotalProduct" />
+          <ScalarProperty Name="InstallationServiceCharges" ColumnName="InstallationServiceCharges" />
+          <ScalarProperty Name="AmountInstallation" ColumnName="AmountInstallation" />
+          <ScalarProperty Name="TaxRateInstallation" ColumnName="TaxRateInstallation" />
+          <ScalarProperty Name="TaxInstallation" ColumnName="TaxInstallation" />
+          <ScalarProperty Name="TotalInstallation" ColumnName="TotalInstallation" />
+          <ScalarProperty Name="DesignServiceCharges" ColumnName="DesignServiceCharges" />
+          <ScalarProperty Name="AmountDesign" ColumnName="AmountDesign" />
+          <ScalarProperty Name="TaxRateDesign" ColumnName="TaxRateDesign" />
+          <ScalarProperty Name="TaxDesign" ColumnName="TaxDesign" />
+          <ScalarProperty Name="TotalDesign" ColumnName="TotalDesign" />
+          <ScalarProperty Name="Total" ColumnName="Total" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

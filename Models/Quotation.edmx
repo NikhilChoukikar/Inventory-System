@@ -1,0 +1,279 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="masterModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Issue">
+          <Key>
+            <PropertyRef Name="IssueId" />
+          </Key>
+          <Property Name="IssueId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ItemId" Type="int" />
+          <Property Name="ItemCode" Type="varchar" MaxLength="20" />
+          <Property Name="ItemName" Type="varchar" MaxLength="20" />
+          <Property Name="Quantity" Type="int" />
+          <Property Name="Rate" Type="int" />
+          <Property Name="DiscountPercentage" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="IsInstallationapplied" Type="bit" />
+          <Property Name="InstallationChargePercentage" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="IsDesignApplied" Type="bit" />
+          <Property Name="DesignChargePercentage" Type="decimal" Precision="18" Scale="0" />
+        </EntityType>
+        <EntityType Name="Item">
+          <Key>
+            <PropertyRef Name="ItemId" />
+          </Key>
+          <Property Name="ItemId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ItemCode" Type="varchar" MaxLength="20" />
+          <Property Name="ItemName" Type="varchar" MaxLength="20" />
+          <Property Name="Quantity" Type="int" />
+          <Property Name="Rate" Type="money" />
+        </EntityType>
+        <EntityType Name="Quotation">
+          <Key>
+            <PropertyRef Name="QuotationId" />
+          </Key>
+          <Property Name="QuotationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ItemId" Type="int" />
+          <Property Name="ItemCode" Type="varchar" MaxLength="20" />
+          <Property Name="ItemName" Type="varchar" MaxLength="20" />
+          <Property Name="Quantity" Type="int" />
+          <Property Name="Rate" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="TaxRate" Type="int" />
+          <Property Name="Tax" Type="int" />
+          <Property Name="TotalProduct" Type="int" />
+          <Property Name="InstallationServiceCharges" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="AmountInstallation" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="TaxRateInstallation" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="TaxInstallation" Type="int" />
+          <Property Name="TotalInstallation" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="DesignServiceCharges" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="AmountDesign" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="TaxRateDesign" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="TaxDesign" Type="int" />
+          <Property Name="TotalDesign" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="Total" Type="decimal" Precision="18" Scale="0" />
+        </EntityType>
+        <Association Name="FK__Issue__ItemId__04CFADEC">
+          <End Role="Item" Type="Self.Item" Multiplicity="0..1" />
+          <End Role="Issue" Type="Self.Issue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Item">
+              <PropertyRef Name="ItemId" />
+            </Principal>
+            <Dependent Role="Issue">
+              <PropertyRef Name="ItemId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Quotation__Quota__1E8F7FEF">
+          <End Role="Issue" Type="Self.Issue" Multiplicity="1" />
+          <End Role="Quotation" Type="Self.Quotation" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Issue">
+              <PropertyRef Name="IssueId" />
+            </Principal>
+            <Dependent Role="Quotation">
+              <PropertyRef Name="QuotationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="masterModelStoreContainer">
+          <EntitySet Name="Issue" EntityType="Self.Issue" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Item" EntityType="Self.Item" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Quotation" EntityType="Self.Quotation" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Issue__ItemId__04CFADEC" Association="Self.FK__Issue__ItemId__04CFADEC">
+            <End Role="Item" EntitySet="Item" />
+            <End Role="Issue" EntitySet="Issue" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Quotation__Quota__1E8F7FEF" Association="Self.FK__Quotation__Quota__1E8F7FEF">
+            <End Role="Issue" EntitySet="Issue" />
+            <End Role="Quotation" EntitySet="Quotation" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="masterModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Issue">
+          <Key>
+            <PropertyRef Name="IssueId" />
+          </Key>
+          <Property Name="IssueId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ItemId" Type="Int32" />
+          <Property Name="ItemCode" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ItemName" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Quantity" Type="Int32" />
+          <Property Name="Rate" Type="Int32" />
+          <Property Name="DiscountPercentage" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="IsInstallationapplied" Type="Boolean" />
+          <Property Name="InstallationChargePercentage" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="IsDesignApplied" Type="Boolean" />
+          <Property Name="DesignChargePercentage" Type="Decimal" Precision="18" Scale="0" />
+          <NavigationProperty Name="Item" Relationship="Self.FK__Issue__ItemId__04CFADEC" FromRole="Issue" ToRole="Item" />
+          <NavigationProperty Name="Quotation" Relationship="Self.FK__Quotation__Quota__1E8F7FEF" FromRole="Issue" ToRole="Quotation" />
+        </EntityType>
+        <EntityType Name="Item">
+          <Key>
+            <PropertyRef Name="ItemId" />
+          </Key>
+          <Property Name="ItemId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ItemCode" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ItemName" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Quantity" Type="Int32" />
+          <Property Name="Rate" Type="Decimal" Precision="19" Scale="4" />
+          <NavigationProperty Name="Issues" Relationship="Self.FK__Issue__ItemId__04CFADEC" FromRole="Item" ToRole="Issue" />
+        </EntityType>
+        <EntityType Name="Quotation">
+          <Key>
+            <PropertyRef Name="QuotationId" />
+          </Key>
+          <Property Name="QuotationId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ItemId" Type="Int32" />
+          <Property Name="ItemCode" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ItemName" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Quantity" Type="Int32" />
+          <Property Name="Rate" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="TaxRate" Type="Int32" />
+          <Property Name="Tax" Type="Int32" />
+          <Property Name="TotalProduct" Type="Int32" />
+          <Property Name="InstallationServiceCharges" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="AmountInstallation" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="TaxRateInstallation" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="TaxInstallation" Type="Int32" />
+          <Property Name="TotalInstallation" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="DesignServiceCharges" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="AmountDesign" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="TaxRateDesign" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="TaxDesign" Type="Int32" />
+          <Property Name="TotalDesign" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="Total" Type="Decimal" Precision="18" Scale="0" />
+          <NavigationProperty Name="Issue" Relationship="Self.FK__Quotation__Quota__1E8F7FEF" FromRole="Quotation" ToRole="Issue" />
+        </EntityType>
+        <Association Name="FK__Issue__ItemId__04CFADEC">
+          <End Role="Item" Type="Self.Item" Multiplicity="0..1" />
+          <End Role="Issue" Type="Self.Issue" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Item">
+              <PropertyRef Name="ItemId" />
+            </Principal>
+            <Dependent Role="Issue">
+              <PropertyRef Name="ItemId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Quotation__Quota__1E8F7FEF">
+          <End Role="Issue" Type="Self.Issue" Multiplicity="1" />
+          <End Role="Quotation" Type="Self.Quotation" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Issue">
+              <PropertyRef Name="IssueId" />
+            </Principal>
+            <Dependent Role="Quotation">
+              <PropertyRef Name="QuotationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="masterEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Issues" EntityType="Self.Issue" />
+          <EntitySet Name="Items" EntityType="Self.Item" />
+          <EntitySet Name="Quotations" EntityType="Self.Quotation" />
+          <AssociationSet Name="FK__Issue__ItemId__04CFADEC" Association="Self.FK__Issue__ItemId__04CFADEC">
+            <End Role="Item" EntitySet="Items" />
+            <End Role="Issue" EntitySet="Issues" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Quotation__Quota__1E8F7FEF" Association="Self.FK__Quotation__Quota__1E8F7FEF">
+            <End Role="Issue" EntitySet="Issues" />
+            <End Role="Quotation" EntitySet="Quotations" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="masterModelStoreContainer" CdmEntityContainer="masterEntities">
+          <EntitySetMapping Name="Issues">
+            <EntityTypeMapping TypeName="masterModel.Issue">
+              <MappingFragment StoreEntitySet="Issue">
+                <ScalarProperty Name="IssueId" ColumnName="IssueId" />
+                <ScalarProperty Name="ItemId" ColumnName="ItemId" />
+                <ScalarProperty Name="ItemCode" ColumnName="ItemCode" />
+                <ScalarProperty Name="ItemName" ColumnName="ItemName" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="Rate" ColumnName="Rate" />
+                <ScalarProperty Name="DiscountPercentage" ColumnName="DiscountPercentage" />
+                <ScalarProperty Name="IsInstallationapplied" ColumnName="IsInstallationapplied" />
+                <ScalarProperty Name="InstallationChargePercentage" ColumnName="InstallationChargePercentage" />
+                <ScalarProperty Name="IsDesignApplied" ColumnName="IsDesignApplied" />
+                <ScalarProperty Name="DesignChargePercentage" ColumnName="DesignChargePercentage" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Items">
+            <EntityTypeMapping TypeName="masterModel.Item">
+              <MappingFragment StoreEntitySet="Item">
+                <ScalarProperty Name="ItemId" ColumnName="ItemId" />
+                <ScalarProperty Name="ItemCode" ColumnName="ItemCode" />
+                <ScalarProperty Name="ItemName" ColumnName="ItemName" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="Rate" ColumnName="Rate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Quotations">
+            <EntityTypeMapping TypeName="masterModel.Quotation">
+              <MappingFragment StoreEntitySet="Quotation">
+                <ScalarProperty Name="QuotationId" ColumnName="QuotationId" />
+                <ScalarProperty Name="ItemId" ColumnName="ItemId" />
+                <ScalarProperty Name="ItemCode" ColumnName="ItemCode" />
+                <ScalarProperty Name="ItemName" ColumnName="ItemName" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
+                <ScalarProperty Name="Rate" ColumnName="Rate" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="TaxRate" ColumnName="TaxRate" />
+                <ScalarProperty Name="Tax" ColumnName="Tax" />
+                <ScalarProperty Name="TotalProduct" ColumnName="TotalProduct" />
+                <ScalarProperty Name="InstallationServiceCharges" ColumnName="InstallationServiceCharges" />
+                <ScalarProperty Name="AmountInstallation" ColumnName="AmountInstallation" />
+                <ScalarProperty Name="TaxRateInstallation" ColumnName="TaxRateInstallation" />
+                <ScalarProperty Name="TaxInstallation" ColumnName="TaxInstallation" />
+                <ScalarProperty Name="TotalInstallation" ColumnName="TotalInstallation" />
+                <ScalarProperty Name="DesignServiceCharges" ColumnName="DesignServiceCharges" />
+                <ScalarProperty Name="AmountDesign" ColumnName="AmountDesign" />
+                <ScalarProperty Name="TaxRateDesign" ColumnName="TaxRateDesign" />
+                <ScalarProperty Name="TaxDesign" ColumnName="TaxDesign" />
+                <ScalarProperty Name="TotalDesign" ColumnName="TotalDesign" />
+                <ScalarProperty Name="Total" ColumnName="Total" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,113 @@
+﻿@model IEnumerable<Spacewood_Project.Models.Issue>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2 class="fw-bold" align="center">Issue Products</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create", null, new { @class = "btn btn-warning  text-white" })
+</p>
+
+@using (Html.BeginForm("SelectForQuotation", "Issue", FormMethod.Post))
+{
+    <div class="quotation-table-container">
+        <table class="table table-bordered table-responsive">
+            <thead>
+                <tr>
+                    <th>Select</th>
+                    <th>@Html.DisplayNameFor(model => model.ItemCode)</th>
+                    <th>@Html.DisplayNameFor(model => model.ItemName)</th>
+                    <th>@Html.DisplayNameFor(model => model.Quantity)</th>
+                    <th>@Html.DisplayNameFor(model => model.Rate)</th>
+                    <th>@Html.DisplayNameFor(model => model.DiscountPercentage)</th>
+                    <th>@Html.DisplayNameFor(model => model.IsInstallationapplied)</th>
+                    <th>@Html.DisplayNameFor(model => model.InstallationChargePercentage)</th>
+                    <th>@Html.DisplayNameFor(model => model.IsDesignApplied)</th>
+                    <th>@Html.DisplayNameFor(model => model.DesignChargePercentage)</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <input type="checkbox" name="selectedIssueIds[]" value="@item.IssueId" />
+                        </td>
+                        <td>@Html.DisplayFor(modelItem => item.ItemCode)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ItemName)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Quantity)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Rate)</td>
+                        <td>@Html.DisplayFor(modelItem => item.DiscountPercentage)</td>
+                        <td>@Html.DisplayFor(modelItem => item.IsInstallationapplied)</td>
+                        <td>@Html.DisplayFor(modelItem => item.InstallationChargePercentage)</td>
+                        <td>@Html.DisplayFor(modelItem => item.IsDesignApplied)</td>
+                        <td>@Html.DisplayFor(modelItem => item.DesignChargePercentage)</td>
+                        <td>
+                            @Html.ActionLink("Delete", "Delete", new { id = item.IssueId }, new { @class = "btn btn-sm btn-danger" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <button type="submit" class="btn btn-primary">Generate Quotation</button>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
+
+<style>
+    quotation-table-container {
+        background-color: #f9f9f9;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        margin-bottom: 20px;
+    }
+
+    .table {
+        width: 100%;
+        margin-top: 20px;
+        border-collapse: collapse;
+    }
+
+        .table th {
+            background-color: #343a40;
+            color: #fff;
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        .table td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+    .btn {
+        padding: 8px 16px;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+    .btn-sm {
+        font-size: 0.875rem;
+        padding: 5px 10px;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+</style>

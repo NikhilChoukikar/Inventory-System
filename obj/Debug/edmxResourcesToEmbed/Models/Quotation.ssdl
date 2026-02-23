@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="masterModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Issue">
+    <Key>
+      <PropertyRef Name="IssueId" />
+    </Key>
+    <Property Name="IssueId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ItemId" Type="int" />
+    <Property Name="ItemCode" Type="varchar" MaxLength="20" />
+    <Property Name="ItemName" Type="varchar" MaxLength="20" />
+    <Property Name="Quantity" Type="int" />
+    <Property Name="Rate" Type="int" />
+    <Property Name="DiscountPercentage" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="IsInstallationapplied" Type="bit" />
+    <Property Name="InstallationChargePercentage" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="IsDesignApplied" Type="bit" />
+    <Property Name="DesignChargePercentage" Type="decimal" Precision="18" Scale="0" />
+  </EntityType>
+  <EntityType Name="Item">
+    <Key>
+      <PropertyRef Name="ItemId" />
+    </Key>
+    <Property Name="ItemId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ItemCode" Type="varchar" MaxLength="20" />
+    <Property Name="ItemName" Type="varchar" MaxLength="20" />
+    <Property Name="Quantity" Type="int" />
+    <Property Name="Rate" Type="money" />
+  </EntityType>
+  <EntityType Name="Quotation">
+    <Key>
+      <PropertyRef Name="QuotationId" />
+    </Key>
+    <Property Name="QuotationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ItemId" Type="int" />
+    <Property Name="ItemCode" Type="varchar" MaxLength="20" />
+    <Property Name="ItemName" Type="varchar" MaxLength="20" />
+    <Property Name="Quantity" Type="int" />
+    <Property Name="Rate" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="Amount" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="TaxRate" Type="int" />
+    <Property Name="Tax" Type="int" />
+    <Property Name="TotalProduct" Type="int" />
+    <Property Name="InstallationServiceCharges" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="AmountInstallation" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="TaxRateInstallation" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="TaxInstallation" Type="int" />
+    <Property Name="TotalInstallation" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="DesignServiceCharges" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="AmountDesign" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="TaxRateDesign" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="TaxDesign" Type="int" />
+    <Property Name="TotalDesign" Type="decimal" Precision="18" Scale="0" />
+    <Property Name="Total" Type="decimal" Precision="18" Scale="0" />
+  </EntityType>
+  <Association Name="FK__Issue__ItemId__04CFADEC">
+    <End Role="Item" Type="Self.Item" Multiplicity="0..1" />
+    <End Role="Issue" Type="Self.Issue" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Item">
+        <PropertyRef Name="ItemId" />
+      </Principal>
+      <Dependent Role="Issue">
+        <PropertyRef Name="ItemId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Quotation__Quota__1E8F7FEF">
+    <End Role="Issue" Type="Self.Issue" Multiplicity="1" />
+    <End Role="Quotation" Type="Self.Quotation" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="Issue">
+        <PropertyRef Name="IssueId" />
+      </Principal>
+      <Dependent Role="Quotation">
+        <PropertyRef Name="QuotationId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="masterModelStoreContainer">
+    <EntitySet Name="Issue" EntityType="Self.Issue" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Item" EntityType="Self.Item" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Quotation" EntityType="Self.Quotation" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__Issue__ItemId__04CFADEC" Association="Self.FK__Issue__ItemId__04CFADEC">
+      <End Role="Item" EntitySet="Item" />
+      <End Role="Issue" EntitySet="Issue" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Quotation__Quota__1E8F7FEF" Association="Self.FK__Quotation__Quota__1E8F7FEF">
+      <End Role="Issue" EntitySet="Issue" />
+      <End Role="Quotation" EntitySet="Quotation" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
